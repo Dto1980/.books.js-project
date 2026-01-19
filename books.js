@@ -1,8 +1,6 @@
 function renderBooks(filter) {
   const booksWrapper = document.querySelector(".books");
-
   const books = getBooks();
-
 
   if (filter === "LOW_TO_HIGH") {
     books.sort((a, b) => a.originalPrice - b.originalPrice);    
@@ -13,18 +11,6 @@ function renderBooks(filter) {
   else if (filter === "RATING") {
     books.sort((a, b) => b.rating - a.rating);    
   }
-
-  let ratingHTML = ''
-  let rating = 4.5
-  for (let i = 0; i < Math.floor(rating); ++i) {
-    ratingHTML += '<i class="fas fa-star"></i>\n';
-  }
-
-  if (!Number.isInteter(rating)) {
-  ratingHTML += '<i class="fas fa-star-half-alt"></i>\n';
-  }
-
-  console.log (ratingHTML)
 
     const booksHTML = books
       .map((book) => {
@@ -37,12 +23,7 @@ function renderBooks(filter) {
       Atomic Habits
     </div>
     <div class="book__ratings">
-    ${book.rating}
-      <i class="fas fa-star"></i>
-      <i class="fas fa-star"></i>
-      <i class="fas fa-star"></i>
-      <i class="fas fa-star"></i>
-      <i class="fas fa-star-half-alt"></i>
+      ${ratingHTML(book.rating)}
     </div>
     <div class="book__price">
       <span>$${book.originalPrice.toFixed(2)}</span> 
@@ -54,11 +35,20 @@ function renderBooks(filter) {
     booksWrapper.innerHTML = booksHTML;
   }
 
+  function ratingHTML (rating) {
+    let ratingHTML = "";
+  for (let i = 0; i < Math.floor(rating); ++i) {
+    ratingHTML += '<i class="fas fa-star"></i>\n';
+  }
+  if (!Number.isInteger(rating)) {
+  ratingHTML += '<i class="fas fa-star-half-alt"></i>\n';
+  }
+  return ratingHTML;
+  }
+
   function filterBooks(event) {
     renderBooks(event.target.value);
   }
-
-
 
 
   setTimeout(() => {
